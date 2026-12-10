@@ -299,7 +299,7 @@ pf.insertAdjacentHTML('beforeend', FOOT);
     panel.setAttribute('aria-labelledby', 'qa-tab-' + i);
     panel.classList.remove('closed'); void panel.offsetWidth; panel.classList.toggle('closed', closed);
     panel.innerHTML = `<p class="tag">Stage ${i + 1} of 5 \u00B7 ${esc(s.st)}</p><h4>${esc(s.st)} \u2014 ${esc(s.title)}</h4>
-<div class="qa-sev"><b>SEVERITY: HIGH</b><span>Really Good Candidate! <span class="mu">(a playful label, not a real defect classification)</span></span></div>
+<div class="qa-sev"><b>SEVERITY: HIGH</b><span>Really Good Candidate! <span class="mu"></span></span></div>
 <p>${esc(s.desc)}</p>
 <div class="qa-3"><div><h5>Recruitment activities</h5><ul>${s.acts.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div><div><h5>Evaluation performed</h5><p>${esc(s.ev)}</p></div><div><h5>Stage outcome</h5><p>${esc(s.out)}</p></div></div>
 ${closed ? '<div class="qa-banner"><b>STATUS: CLOSED \u2013 HIRED</b>Kunal Talwar has successfully cleared the recruitment lifecycle!<br><span class="mu">Looks like this API returned the right candidate. \uD83D\uDE09</span></div>' : ''}`;
