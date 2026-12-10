@@ -199,7 +199,9 @@ const FOOT = `<footer class="qa-foot"><button id="qa-defect" aria-expanded="fals
 /* ---------- inject (additive) ---------- */
 anchor.insertAdjacentHTML('beforebegin', LAB + BEYOND);
 const ctLink = $1('nav a[href="#ct"]', pf);
-if (ctLink) ctLink.insertAdjacentHTML('beforebegin', '<a href="#qa-lab">QA Lab</a><a href="#beyond">Beyond Work</a>');
+if (ctLink) ctLink.insertAdjacentHTML('beforebegin', '<a href="#beyond">Beyond Work</a>');
+const rideBtn = $1('nav #back', pf);
+if (rideBtn) rideBtn.insertAdjacentHTML('beforebegin', '<a class="qa-navbtn" href="#qa-lab"><span aria-hidden="true">\u2697\uFE0F</span> QA Lab</a>');
 pf.insertAdjacentHTML('beforeend', FOOT);
 
 /* ---------- 1A behaviour ---------- */
@@ -236,7 +238,7 @@ pf.insertAdjacentHTML('beforeend', FOOT);
       if (t !== token) return;
       mark(i, 'pass'); show(i, 'pass'); progress(i + 1);
       timer = setTimeout(() => { if (i < 7) step(i + 1, t); else finish(t); }, calm() ? 400 : (i === 7 ? 1300 : 800));
-    }, calm() ? 500 : 1500);
+    }, calm() ? 500 : 6000);
   }
   btn.addEventListener('click', () => {
     token++; clearTimeout(timer);
